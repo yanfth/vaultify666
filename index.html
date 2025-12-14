@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaultify - Loading</title>
+    <meta name="theme-color" content="#000000">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .logo {
+            font-size: 64px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 40px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 30px rgba(255, 255, 255, 0.3); }
+            50% { text-shadow: 0 0 50px rgba(255, 255, 255, 0.6); }
+        }
+
+        .progress-container {
+            width: 300px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #fff 0%, #888 100%);
+            border-radius: 10px;
+            animation: loading 3s ease-in-out forwards;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            .logo { font-size: 48px; }
+            .progress-container { width: 250px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen">
+        <div class="logo">Vaultify</div>
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+    </div>
+
+    <script>
+        console.log('🚀 Vaultify Starting...');
+
+        // Auto-detect correct path (case-insensitive)
+        async function findNotePage() {
+            const possiblePaths = [
+                'section/note.html',    // lowercase
+                'Section/Note.html',    // original
+                'Section/note.html',    // mixed
+                'section/Note.html'     // mixed
+            ];
+
+            for (const path of possiblePaths) {
+                try {
+                    const response = await fetch(path, { method: 'HEAD' });
+                    if (response.ok) {
+                        console.log('✅ Found:', path);
+                        return path;
+                    }
+                } catch (err) {
+                    console.log('❌ Not found:', path);
+                }
+            }
+            
+            // Fallback
+            return 'section/note.html';
+        }
+
+        // Redirect after 3 seconds
+        setTimeout(async () => {
+            const notePath = await findNotePage();
+            console.log('➡️ Redirecting to:', notePath);
+            window.location.href = notePath;
+        }, 3000);
+    </script>
+</body>
+</html>

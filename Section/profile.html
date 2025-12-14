@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/profile.css">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#000000">
+    <!-- Ios Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Vaultify">
+    <link rel="apple-touch-icon" href="../icon/icon-192.png">
+    <title>Vaultify - Profile</title>
+</head>
+<body>  
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <button class="menu-toggle">
+                <!-- <span></span>
+                <span></span>
+                <span></span> -->
+            </button>
+
+            <a href="Note.html" class="menu-item" data-page="note">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                </svg>
+            </a>
+
+            <a href="Goals.html" class="menu-item" data-page="goals">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+            </a>
+
+            <a href="passwordManager.html" class="menu-item" data-page="password">
+                <svg viewBox="0 0 24 24">
+                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                </svg>
+            </a>
+
+            <a href="profile.html" class="menu-item active" data-page="profile">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="brand">
+                <h1>Vaultify</h1>
+            </div>
+
+            <!-- Profile Content (ketika sudah login) -->
+            <div id="profileContent" class="profile-section hidden">
+                <h2 class="section-title">Profile</h2>
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                    <div class="profile-info">
+                        <div class="profile-name" id="userName">Loading...</div>
+                        <div class="profile-email" id="userEmail">Loading...</div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="edit-btn" id="editProfileBtn">Edit Profile</button>
+                        <button class="logout-btn" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Not Logged In State -->
+            <div id="notLoggedIn" class="not-logged-in">
+                <div class="not-logged-in-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                    </svg>
+                </div>
+                <h2>Akses Terbatas</h2>
+                <p>Anda harus login atau registrasi terlebih dahulu untuk mengakses halaman profile</p>
+                <a href="login.html" class="login-btn">Login / Registrasi</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                </svg>
+            </div>
+            <h3>Konfirmasi Logout</h3>
+            <p>Apakah Anda yakin ingin keluar dari akun Anda?</p>
+            <div class="modal-actions">
+                <button class="modal-btn cancel-btn" id="cancelLogoutBtn">Batal</button>
+                <button class="modal-btn confirm-logout-btn" id="confirmLogoutBtn">Ya, Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // DOM ELEMENTS
+        // ============================================
+        
+        const profileContent = document.getElementById('profileContent');
+        const notLoggedIn = document.getElementById('notLoggedIn');
+        const userName = document.getElementById('userName');
+        const userEmail = document.getElementById('userEmail');
+        const editProfileBtn = document.getElementById('editProfileBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const logoutModal = document.getElementById('logoutModal');
+        const cancelLogoutBtn = document.getElementById('cancelLogoutBtn');
+        const confirmLogoutBtn = document.getElementById('confirmLogoutBtn');
+
+        // ============================================
+        // AUTHENTICATION & LOGIN STATUS
+        // ============================================
+        
+        function checkLoginStatus() {
+            const userData = JSON.parse(localStorage.getItem("vaultifyUser"));
+
+            if (userData) {
+                showProfile(userData);
+            } else {
+                showNotLoggedIn();
+            }
+        }
+
+        function showProfile(user) {
+            notLoggedIn.classList.add('hidden');
+            profileContent.classList.remove('hidden');
+
+            userName.textContent = user.username;
+            userEmail.textContent = user.email;
+        }
+
+        function showNotLoggedIn() {
+            profileContent.classList.add('hidden');
+            notLoggedIn.classList.remove('hidden');
+        }
+
+        // ============================================
+        // PROFILE ACTIONS
+        // ============================================
+
+        editProfileBtn.addEventListener('click', function() {
+            alert('Fitur Edit Profile akan segera hadir!');
+        });
+
+        // ============================================
+        // LOGOUT FUNCTIONALITY
+        // ============================================
+
+        logoutBtn.addEventListener('click', function() {
+            logoutModal.classList.add('active');
+        });
+
+        cancelLogoutBtn.addEventListener('click', function() {
+            logoutModal.classList.remove('active');
+        });
+
+        confirmLogoutBtn.addEventListener('click', function() {
+            // Hapus user dari localStorage
+            localStorage.removeItem("vaultifyUser");
+            
+            // Note: Password data tetap tersimpan dengan key berbeda
+            // Format: vaultifyPasswords_[email]
+            // Jika ingin hapus semua data passwords user, uncomment baris berikut:
+            /*
+            const currentUser = JSON.parse(localStorage.getItem("vaultifyUser"));
+            if (currentUser) {
+                localStorage.removeItem(`vaultifyPasswords_${currentUser.email}`);
+            }
+            */
+
+            logoutModal.classList.remove('active');
+            alert('Anda telah berhasil logout!');
+
+            // Kembali ke tampilan akses terbatas
+            showNotLoggedIn();
+        });
+
+        // ============================================
+        // MODAL CONTROLS
+        // ============================================
+
+        // Close modal when clicking outside
+        logoutModal.addEventListener('click', function(e) {
+            if (e.target === logoutModal) {
+                logoutModal.classList.remove('active');
+            }
+        });
+
+        // ============================================
+        // SIDEBAR NAVIGATION
+        // ============================================
+
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Auto detect active page
+        (function markActivePage() {
+            const currentPage = location.pathname.split("/").pop().toLowerCase();
+
+            document.querySelectorAll(".menu-item").forEach(item => {
+                const href = item.getAttribute("href").toLowerCase();
+
+                if (currentPage === "" && href.includes("index")) {
+                    item.classList.add("active");
+                }
+
+                if (href.includes(currentPage)) {
+                    item.classList.add("active");
+                }
+            });
+        })();
+
+        // ============================================
+        // INITIALIZE
+        // ============================================
+        
+        checkLoginStatus();
+    </script>
+    <script>
+  // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/service-worker.js')
+            .then(reg => console.log('✅ Service Worker registered'))
+            .catch(err => console.log('❌ Service Worker error:', err));
+        }
+    </script>
+</body>
+</html>

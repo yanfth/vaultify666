@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/Note.css">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#000000">
+    
+    <title>Vaultify - Note</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <button class="menu-toggle">
+                <!-- <span></span>
+                <span></span>
+                <span></span> -->
+            </button>
+
+            <a href="Note.html" class="menu-item active" data-page="note">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                </svg>
+            </a>
+
+            <a href="Goals.html" class="menu-item" data-page="goals">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+            </a>
+
+            <a href="passwordManager.html" class="menu-item" data-page="password">
+                <svg viewBox="0 0 24 24">
+                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                </svg>
+            </a>
+
+            <a href="profile.html" class="menu-item" data-page="profile">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Vaultify</h1>
+            </div>
+
+            <div class="note-header">
+                <div class="note-title">
+                    <span>Note</span>
+                </div>
+                <div class="note-actions">
+                    <button class="action-btn" id="addNoteBtn">+</button>
+                    <button class="action-btn">☰</button>
+                </div>
+            </div>
+
+            <div class="notes-grid" id="notesGrid">
+                <!-- Note cards will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup for Viewing Note Detail -->
+    <div class="popup-overlay" id="viewPopupOverlay">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>Note Detail</h2>
+                <button class="close-btn" id="closeViewPopup">×</button>
+            </div>
+            <div class="view-note-content">
+                <div class="view-note-date" id="viewNoteDate"></div>
+                <h3 class="view-note-title" id="viewNoteTitle"></h3>
+                <div class="view-note-text" id="viewNoteText"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup for Adding Note -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>Note Add & edit</h2>
+                <button class="close-btn" id="closePopup">×</button>
+            </div>
+            <form class="note-form" id="noteForm">
+                <div class="form-group">
+                    <label for="noteTitle">Note Title</label>
+                    <input type="text" id="noteTitle" placeholder="Enter note title" required>
+                </div>
+                <div class="form-group">
+                    <label for="noteContent">Content Here...</label>
+                    <textarea id="noteContent" placeholder="Write your note content here..." required></textarea>
+                </div>
+                <button type="submit" class="save-btn">Save Note</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Note App Logic -->
+    <script>
+        console.log('📝 Note.html loaded successfully');
+        
+        const addNoteBtn = document.getElementById('addNoteBtn');
+        const popupOverlay = document.getElementById('popupOverlay');
+        const viewPopupOverlay = document.getElementById('viewPopupOverlay');
+        const closePopup = document.getElementById('closePopup');
+        const closeViewPopup = document.getElementById('closeViewPopup');
+        const noteForm = document.getElementById('noteForm');
+        const notesGrid = document.getElementById('notesGrid');
+
+        let editingNoteIndex = null;
+        let notesData = [];
+
+        // === FUNGSI LOCALSTORAGE ===
+        
+        function saveNotesToLocalStorage() {
+            localStorage.setItem('vaultifyNotes', JSON.stringify(notesData));
+        }
+
+        function loadNotesFromLocalStorage() {
+            const savedNotes = localStorage.getItem('vaultifyNotes');
+            if (savedNotes) {
+                notesData = JSON.parse(savedNotes);
+            }
+        }
+
+        function loadNotes() {
+            notesGrid.innerHTML = '';
+            notesData.forEach((note, index) => {
+                createNoteCard(note.title, note.content, note.date);
+            });
+        }
+
+        function formatDate() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return now.toLocaleDateString('en-US', options);
+        }
+
+        function createNoteCard(title, content, date = null) {
+            const noteCard = document.createElement('div');
+            noteCard.className = 'note-card';
+            noteCard.dataset.content = content;
+            
+            let titleClass = 'note-card-title';
+            if (title.length > 50) {
+                titleClass += ' very-long-title';
+            } else if (title.length > 30) {
+                titleClass += ' long-title';
+            }
+            
+            const preview = content.length > 100 ? content.substring(0, 100) + '...' : content;
+            
+            noteCard.innerHTML = `
+                <div class="note-card-content">
+                    <div class="note-date">${date || formatDate()}</div>
+                    <h3 class="${titleClass}">${title}</h3>
+                    <p class="note-card-preview">${preview}</p>
+                    <div class="note-card-footer">
+                        <div class="note-menu">
+                            ⋮
+                            <div class="note-menu-dropdown">
+                                <div class="note-menu-item edit-note">Edit</div>
+                                <div class="note-menu-item delete delete-note">Delete</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            noteCard.addEventListener('click', function(e) {
+                if (!e.target.closest('.note-menu')) {
+                    viewNoteDetail(noteCard);
+                }
+            });
+            
+            const menuBtn = noteCard.querySelector('.note-menu');
+            menuBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const dropdown = this.querySelector('.note-menu-dropdown');
+                document.querySelectorAll('.note-menu-dropdown').forEach(d => {
+                    if (d !== dropdown) d.classList.remove('active');
+                });
+                dropdown.classList.toggle('active');
+            });
+            
+            const editBtn = noteCard.querySelector('.edit-note');
+            editBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                editNote(noteCard);
+            });
+            
+            const deleteBtn = noteCard.querySelector('.delete-note');
+            deleteBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                deleteNote(noteCard);
+            });
+            
+            notesGrid.appendChild(noteCard);
+        }
+
+        function viewNoteDetail(noteCard) {
+            const date = noteCard.querySelector('.note-date').textContent;
+            const title = noteCard.querySelector('.note-card-title').textContent;
+            const content = noteCard.dataset.content;
+            
+            document.getElementById('viewNoteDate').textContent = date;
+            document.getElementById('viewNoteTitle').textContent = title;
+            document.getElementById('viewNoteText').textContent = content;
+            
+            viewPopupOverlay.classList.add('active');
+        }
+
+        function editNote(noteCard) {
+            const title = noteCard.querySelector('.note-card-title').textContent;
+            const content = noteCard.dataset.content;
+            
+            document.getElementById('noteTitle').value = title;
+            document.getElementById('noteContent').value = content;
+            
+            editingNoteIndex = Array.from(notesGrid.children).indexOf(noteCard);
+            noteCard.querySelector('.note-menu-dropdown').classList.remove('active');
+            popupOverlay.classList.add('active');
+        }
+
+        function deleteNote(noteCard) {
+            if (confirm('Are you sure you want to delete this note?')) {
+                const idx = Array.from(notesGrid.children).indexOf(noteCard);
+                notesData.splice(idx, 1);
+                saveNotesToLocalStorage();
+                noteCard.remove();
+            }
+        }
+
+        addNoteBtn.addEventListener('click', function() {
+            editingNoteIndex = null;
+            noteForm.reset();
+            popupOverlay.classList.add('active');
+        });
+
+        closePopup.addEventListener('click', function() {
+            popupOverlay.classList.remove('active');
+            editingNoteIndex = null;
+        });
+
+        closeViewPopup.addEventListener('click', function() {
+            viewPopupOverlay.classList.remove('active');
+        });
+
+        popupOverlay.addEventListener('click', function(e) {
+            if (e.target === popupOverlay) {
+                popupOverlay.classList.remove('active');
+                editingNoteIndex = null;
+            }
+        });
+
+        viewPopupOverlay.addEventListener('click', function(e) {
+            if (e.target === viewPopupOverlay) {
+                viewPopupOverlay.classList.remove('active');
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.note-menu')) {
+                document.querySelectorAll('.note-menu-dropdown').forEach(dropdown => {
+                    dropdown.classList.remove('active');
+                });
+            }
+        });
+
+        noteForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('noteTitle').value;
+            const content = document.getElementById('noteContent').value;
+            
+            if (editingNoteIndex !== null) {
+                const date = notesGrid.children[editingNoteIndex].querySelector('.note-date').textContent;
+                notesData[editingNoteIndex] = { title, content, date };
+                notesGrid.children[editingNoteIndex].remove();
+                loadNotes();
+            } else {
+                notesData.push({ title, content, date: formatDate() });
+                createNoteCard(title, content);
+            }
+            
+            saveNotesToLocalStorage();
+            
+            popupOverlay.classList.remove('active');
+            noteForm.reset();
+            editingNoteIndex = null;
+        });
+
+        // Load data on page load
+        loadNotesFromLocalStorage();
+        loadNotes();
+
+        // Sidebar navigation
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        console.log('✅ Note app initialized successfully');
+    </script>
+</body>
+</html>

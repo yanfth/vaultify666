@@ -1,0 +1,398 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 90px;
+            background-color: #2a2a2a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 0;
+            gap: 30px;
+            min-height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .menu-toggle span {
+            width: 24px;
+            height: 3px;
+            background-color: #fff;
+            border-radius: 2px;
+        }
+
+        .menu-toggle:hover {
+            background: #333;
+        }
+
+        .menu-item {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .menu-item svg {
+            width: 28px;
+            height: 28px;
+            fill: #888;
+            transition: fill 0.3s;
+        }
+
+        .menu-item:hover {
+            background: #333;
+        }
+
+        .menu-item:hover svg {
+            fill: #fff;
+        }
+
+        .menu-item.active {
+            background: #3a3a3a;
+        }
+
+        .menu-item.active svg {
+            fill: #fff;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 90px;
+            padding: 80px 60px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: calc(100% - 90px);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .brand h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .profile-card {
+            background: #2a2a2a;
+            border-radius: 16px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: #3a3a3a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .profile-avatar svg {
+            width: 60px;
+            height: 60px;
+            fill: #fff;
+        }
+
+        .profile-info {
+            text-align: center;
+            width: 100%;
+        }
+
+        .profile-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .profile-email {
+            font-size: 16px;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .edit-btn, .logout-btn {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .edit-btn {
+            background: #3a3a3a;
+            color: #fff;
+        }
+
+        .edit-btn:hover {
+            background: #444;
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background: #ff4444;
+            color: #fff;
+        }
+
+        .logout-btn:hover {
+            background: #ff3333;
+            transform: translateY(-2px);
+        }
+
+        /* Not Logged In */
+        .not-logged-in {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            padding: 60px 40px;
+            background: #2a2a2a;
+            border-radius: 16px;
+        }
+
+        .not-logged-in-icon {
+            width: 100px;
+            height: 100px;
+            background: #3a3a3a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+        }
+
+        .not-logged-in-icon svg {
+            width: 50px;
+            height: 50px;
+            fill: #888;
+        }
+
+        .not-logged-in h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .not-logged-in p {
+            color: #aaa;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .login-btn {
+            display: inline-block;
+            padding: 14px 40px;
+            background: #f5f5f5;
+            color: #000;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Logout Confirmation Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #2a2a2a;
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: #3a3a3a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .modal-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: #ff4444;
+        }
+
+        .modal-content h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            color: #aaa;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .modal-btn {
+            flex: 1;    
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .cancel-btn {
+            background: #3a3a3a;
+            color: #fff;
+        }
+
+        .cancel-btn:hover {
+            background: #444;
+        }
+
+        .confirm-logout-btn {
+            background: #ff4444;
+            color: #fff;
+        }
+
+        .confirm-logout-btn:hover {
+            background: #ff3333;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: fixed;
+                bottom: 0;
+                top: auto;
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 15px;
+                min-height: auto;
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 80px 20px 100px;
+                width: 100%;
+            }
+
+            .brand h1 {
+                font-size: 36px;
+            }
+
+            .profile-card {
+                padding: 30px 20px;
+            }
+
+            .profile-actions {
+                flex-direction: column;
+            }
+        }
